@@ -5,6 +5,14 @@
   "name": "Cppcheck",
   "description": "Static analysis tool for C/C++ that focuses on detecting undefined behavior, dangerous coding constructs, and real defects with low false positives; supports coding standards like MISRA and CERT, improving maintainability, reliability, security, and safety of research software.",
   "url": "https://cppcheck.sourceforge.io/",
+  "codeRepository": "https://github.com/cppcheck-opensource/cppcheck",
+  "documentation": "https://cppcheck.sourceforge.io/",
+  "keywords": ["static analysis"],
+  "featureList": [
+    "Analyzes C and C++ code for bugs and undefined behavior",
+    "Provides command-line and graphical interfaces",
+    "Supports analysis of non-standard syntax"
+  ],
   "isAccessibleForFree": true,
   "hasQualityDimension": [
     { "@id": "dim:maintainability", "@type": "@id" },
@@ -18,5 +26,15 @@
   "applicationCategory": [
     { "@id": "rs:PrototypeTool", "@type": "@id" },
     { "@id": "rs:ResearchInfrastructureSoftware", "@type": "@id" }
+  ],
+  "measuresQualityIndicator": [
+    {
+      "@id": "https://w3id.org/everse/i/indicators/has_no_linting_issues",
+      "@type": "@id"
+    },
+    {
+      "@id": "https://w3id.org/everse/i/indicators/static_analysis_common_vulnerabilities",
+      "@type": "@id"
+    }
   ]
 }

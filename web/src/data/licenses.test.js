@@ -52,9 +52,11 @@ test('every catalogue license is classified by ScanCode LicenseDB', async () => 
     const dir = new URL('../../../quality-tools/', import.meta.url);
     const unclassified = readdirSync(dir)
         .filter(f => f.endsWith('.json'))
-        .map(f => [f, JSON.parse(readFileSync(new URL(f, dir), 'utf8')).license?.trim()
+        // license is a string or, for dual-licensed tools, an array
+        .flatMap(f => [JSON.parse(readFileSync(new URL(f, dir), 'utf8')).license ?? []].flat()
+            .filter(l => typeof l === 'string' && l.trim())
             // same rewrite as normalizeLicense in loader.js
-            .replace(/^(https:\/\/spdx\.org\/licenses\/[^/]+)\.html$/i, '$1')])
-        .filter(([, license]) => license && getLicenseGroup(license, liveCategoryBySpdx) === 'other');
+            .map(l => [f, l.trim().replace(/^(https:\/\/spdx\.org\/licenses\/[^/]+)\.html$/i, '$1')]))
+        .filter(([, license]) => getLicenseGroup(license, liveCategoryBySpdx) === 'other');
     assert.deepEqual(unclassified, []);
 });
