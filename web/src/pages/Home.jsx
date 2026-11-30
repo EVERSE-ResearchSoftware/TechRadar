@@ -97,6 +97,7 @@ const Home = () => {
         usage: [],
         licenses: '',
         languages: [],
+        keywords: [],
         free: '',
         measuresIndicators: [],
         improvesIndicators: [],
@@ -112,6 +113,7 @@ const Home = () => {
             usage: [],
             licenses: '',
             languages: [],
+            keywords: [],
             free: '',
             measuresIndicators: [],
             improvesIndicators: [],
@@ -161,6 +163,11 @@ const Home = () => {
                     : [];
                 const hasLang = toolLangs.some(l => filters.languages.includes(l));
                 if (!hasLang) return false;
+            }
+
+            // Keywords
+            if (filters.keywords.length > 0) {
+                if (!tool.keywords?.some(keyword => filters.keywords.includes(keyword))) return false;
             }
 
             // License: either a whole group ("group:permissive") or one license URL.
