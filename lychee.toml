@@ -1,8 +1,8 @@
 # Centralized Lychee configuration for CI and local checks.
 # Excludes are regex patterns.
 exclude = [
-  "\\$\\{slug\\}",
-  "%7Bslug%7D",
+  # JS template literals in .jsx files (`${owner}`, `${slug}`, ...) are not URLs.
+  "\\$(\\{|%7B)",
   "^https://www\\.doxygen\\.nl/?$",
   "https://github.com/customer-terms/github-copilot-product-specific-terms",
   "https://sylabs.io/singularity/",
@@ -15,7 +15,17 @@ exclude = [
 max_redirects = 10
 # 418 added: freedesktop.org rejects the automated checker with a joke
 # "I'm a teapot" status even though the page itself loads fine in a browser.
-accept = [200, 203, 206, 300, 301, 302, 303, 307, 308, 418]
+# 403 and 429 added: many hosts (gitlab.kitware.com, Cloudflare-fronted sites)
+# block automated clients or rate-limit CI runners. A dead link returns 404,
+# 410 or a DNS error, so accepting these does not hide broken links.
+accept = [200, 203, 206, 300, 301, 302, 303, 307, 308, 403, 418, 429]
+
+# github.com rate-limits HTML page fetches from CI runners (503s on blob/ links).
+# Check file links through raw.githubusercontent.com instead: same existence
+# check, without the rate limit.
+remap = [
+  "^https://github\\.com/([^/]+/[^/]+)/blob/([^#?]+).*$ https://raw.githubusercontent.com/$1/$2",
+]
 
 # Robustness settings for transient network issues
 timeout = 40
