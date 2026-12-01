@@ -3,7 +3,7 @@ name: Check Links
 # Two modes:
 # - Pull requests check only the files the PR changes, so a contributor's check
 #   fails only for links they added or edited, never because some other site
-#   is down that day.
+#   is down that day. PRs that change the checker config check every file.
 # - The weekly scheduled run (and manual runs) check every file and keep one
 #   "Link Checker Report" issue up to date instead of opening a new one each time.
 
@@ -33,15 +33,17 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          files=$(git diff --name-only --diff-filter=ACMR "$BASE_SHA"...HEAD \
-            | grep -E '^(web/.*\.jsx|.*\.md|quality-tools/.*\.json)$' || true)
-          echo "Files to check:"; echo "${files:-<none>}"
-          {
-            echo "files<<EOF"
-            echo "$files" | sed "s/.*/'&'/" | tr '\n' ' '
-            echo
-            echo "EOF"
-          } >> "$GITHUB_OUTPUT"
+          changed=$(git diff --name-only --diff-filter=ACMR "$BASE_SHA"...HEAD)
+          if echo "$changed" | grep -qxE 'lychee\.toml|\.github/workflows/links\.yml'; then
+            # The checker itself changed: check everything.
+            args="'web/**/*.jsx' './**/*.md' './quality-tools/**/*.json'"
+          else
+            args=$(echo "$changed" \
+              | grep -E '^(web/.*\.jsx|.*\.md|quality-tools/.*\.json)$' \
+              | sed "s/.*/'&'/" | tr '\n' ' ' || true)
+          fi
+          echo "Files to check: ${args:-<none>}"
+          echo "files=$args" >> "$GITHUB_OUTPUT"
 
       - name: Link Checker (changed files)
         if: github.event_name == 'pull_request' && steps.changed.outputs.files != ''
