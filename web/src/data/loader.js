@@ -71,7 +71,8 @@ export const getFilterOptions = () => {
     const options = {
         categories: new Set(),
         usage: new Set(),
-        licenses: new Set()
+        licenses: new Set(),
+        keywords: new Set()
     };
 
     tools.forEach(tool => {
@@ -93,12 +94,16 @@ export const getFilterOptions = () => {
 
         // License
         tool.license.forEach(l => options.licenses.add(l));
+
+        // Keywords
+        (tool.keywords || []).forEach(keyword => options.keywords.add(keyword));
     });
 
     return {
         categories: Array.from(options.categories).sort(),
         usage: Array.from(options.usage).sort(),
         licenses: Array.from(options.licenses).sort(),
+        keywords: Array.from(options.keywords).sort(),
         languages: getProgrammingLanguages(),
         free: [true, false]
     };
