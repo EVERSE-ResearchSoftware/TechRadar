@@ -28,7 +28,7 @@
     "command-line"
   ],
   "isAccessibleForFree": true,
-  "license": "https://spdx.org/licenses/LGPL-2.1",
+  "license": "https://spdx.org/licenses/LGPL-2.1-only",
   "name": "semgrep",
   "url": "https://github.com/semgrep/semgrep"
 }
