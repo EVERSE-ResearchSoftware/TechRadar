@@ -3,7 +3,7 @@
   "@id": "https://w3id.org/everse/tools/zensical",
   "@type": "schema:SoftwareApplication",
   "name": "Zensical",
-  "description": "Static site generator for project documentation, built by the creators of Material for MkDocs, that turns Markdown files into a documentation website, improving research software usability through clear documentation. It can build many existing MkDocs projects from their mkdocs.yml, but configuration of unsupported MkDocs plugins is ignored.",
+  "description": "Static site generator for project documentation, built by the creators of Material for MkDocs, that turns Markdown files into a documentation website, improving research software usability through clear documentation. It can build existing MkDocs projects from their mkdocs.yml, but configuration of unsupported MkDocs plugins is ignored.",
   "url": "https://zensical.org/",
   "codeRepository": "https://github.com/zensical/zensical",
   "documentation": "https://zensical.org/docs/",
