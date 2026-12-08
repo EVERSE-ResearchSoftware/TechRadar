@@ -97,6 +97,37 @@ const ToolDetail = () => {
                     <ReactMarkdown>{tool.description}</ReactMarkdown>
                 </div>
 
+                {(tool.keywords?.length > 0 || tool.featureList?.length > 0) && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        {tool.keywords?.length > 0 && (
+                            <section aria-labelledby="tool-keywords-heading">
+                                <h2 id="tool-keywords-heading" className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3">
+                                    Keywords
+                                </h2>
+                                <ul className="flex flex-wrap gap-2">
+                                    {tool.keywords.map(keyword => (
+                                        <li key={keyword} className="rounded-full bg-sky-50 border border-sky-200 px-2.5 py-1 text-xs text-sky-800">
+                                            {keyword}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
+                        {tool.featureList?.length > 0 && (
+                            <section aria-labelledby="tool-features-heading">
+                                <h2 id="tool-features-heading" className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3">
+                                    Key features
+                                </h2>
+                                <ul className="list-disc pl-5 space-y-1 text-sm text-slate-600 marker:text-sky-500">
+                                    {tool.featureList.map((feature, index) => (
+                                        <li key={`${feature}-${index}`}>{feature}</li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
+                    </div>
+                )}
+
                 {/* ── Quality Indicators ── NEW ──────────────────────────────────── */}
                 <ToolIndicators
                     improvesRefs={tool.improvesQualityIndicator}

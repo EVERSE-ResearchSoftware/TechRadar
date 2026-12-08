@@ -54,7 +54,7 @@ const FilterSidebar = ({ options, filters, onFilterChange, onClear }) => {
             <div className="glass-panel p-4 sticky top-24">
                 <div className="flex items-center justify-between mb-4">
                     <h2 className="font-bold text-slate-900">Filters</h2>
-                    {(filters.categories.length > 0 || filters.usage.length > 0 || filters.languages.length > 0 || filters.licenses !== '' || filters.free !== '' || filters.measuresIndicators?.length > 0 || filters.improvesIndicators?.length > 0) && (
+                    {(filters.categories.length > 0 || filters.usage.length > 0 || filters.languages.length > 0 || filters.keywords?.length > 0 || filters.licenses !== '' || filters.free !== '' || filters.measuresIndicators?.length > 0 || filters.improvesIndicators?.length > 0) && (
                         <button
                             onClick={onClear}
                             className="text-xs text-sky-600 hover:text-sky-700 flex items-center"
@@ -132,6 +132,15 @@ const FilterSidebar = ({ options, filters, onFilterChange, onClear }) => {
                     selected={filters.languages || []}
                     onChange={(newVal) => onFilterChange('languages', newVal)}
                 />
+
+                {(options.keywords || []).length > 0 && (
+                    <FilterSection
+                        title="Keywords"
+                        options={options.keywords}
+                        selected={filters.keywords || []}
+                        onChange={(newVal) => onFilterChange('keywords', newVal)}
+                    />
+                )}
 
                 <div className="mb-6 last:border-0">
                     <h3 id="license-filter-label" className="font-semibold text-slate-700 mb-3">License of the Tool</h3>
