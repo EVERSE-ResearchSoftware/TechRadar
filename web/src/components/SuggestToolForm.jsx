@@ -19,6 +19,9 @@ const QUALITY_DIMENSIONS = [
 const HOW_TO_USE_OPTIONS = ['CI/CD', 'command-line', 'online-service', 'library'];
 
 const USED_BY_OPTIONS = ['ENVRI', 'ESCAPE', 'LS-RI', 'PaNOSC', 'SSHOC', 'EOSC-Life'];
+
+const KEYWORDS = ['containerization'];
+
 const INITIAL_FORM = {
     name: '',
     description: '',
@@ -34,6 +37,10 @@ const INITIAL_FORM = {
     usedBy: [],
     author: '',
     maintainer: '',
+    keywords: [],
+    featureList: [],
+    codeRepository: '',
+    documentation: '',
 };
 
 function formatDimensionLabel(dim) {
@@ -559,7 +566,7 @@ const SuggestToolForm = ({ isOpen, onClose }) => {
                         </div>
 
                         {/* Maintainer */}
-                        <div>
+                        <div className="mb-5">
                             <label className="block text-sm font-medium text-slate-700 mb-1.5">Maintainer</label>
                             <input
                                 type="text"
@@ -567,6 +574,59 @@ const SuggestToolForm = ({ isOpen, onClose }) => {
                                 placeholder="Maintainer name or organization"
                                 value={form.maintainer}
                                 onChange={e => updateField('maintainer', e.target.value)}
+                            />
+                        </div>
+
+
+                        {/* Code Repository URL */}
+                        <div className="mb-5" id="field-url">
+                            <label className="block text-sm font-medium text-slate-700 mb-1.5">
+                                Code Repository URL
+                            </label>
+                            <input
+                                type="url"
+                                className={`w-full border rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 transition-all ${errors.codeRepository ? 'border-red-300 focus:ring-red-400' : 'border-slate-200 focus:ring-sky-500'}`}
+                                placeholder="https://example.com"
+                                value={form.codeRepository}
+                                onChange={e => updateField('codeRepository', e.target.value)}
+                            />
+                        </div>
+
+                        {/* Documentation URL */}
+                        <div className="mb-5" id="field-url">
+                            <label className="block text-sm font-medium text-slate-700 mb-1.5">
+                                Documentation URL
+                            </label>
+                            <input
+                                type="url"
+                                className={`w-full border rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 transition-all ${errors.documentation ? 'border-red-300 focus:ring-red-400' : 'border-slate-200 focus:ring-sky-500'}`}
+                                placeholder="https://example.com"
+                                value={form.documentation}
+                                onChange={e => updateField('documentation', e.target.value)}
+                            />
+                        </div>
+
+                        {/* Keywords */}
+                        <div className="mb-5">
+                            <label className="block text-sm font-medium text-slate-700 mb-1.5">Keywords to search/highlights of Tools</label>
+                            <input
+                                type="text"
+                                className="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all"
+                                placeholder="continuous integration, testing, code coverage (comma-separated)"
+                                value={form.keywords}
+                                onChange={e => updateField('keywords', e.target.value)}
+                            />
+                        </div>
+
+                        {/* FeatureList */}
+                        <div className="mb-5">
+                            <label className="block text-sm font-medium text-slate-700 mb-1.5">Tool Features List</label>
+                            <input
+                                type="text"
+                                className="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all"
+                                placeholder="Feature 1, Feature 2, Feature 3 (comma-separated)"
+                                value={form.featureList}
+                                onChange={e => updateField('featureList', e.target.value)}
                             />
                         </div>
                     </fieldset>
