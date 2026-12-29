@@ -1,0 +1,55 @@
+{
+  "@context": "https://w3id.org/everse/rs#",
+  "@id": "https://w3id.org/everse/tools/fossology",
+  "@type": "schema:SoftwareApplication",
+  "name": "FOSSology",
+  "description": "Open-source license compliance system and command-line toolkit that scans source code for licenses, copyright statements, and export-control notices. It helps research software teams verify license compliance across codebases and generate standardised reports such as SPDX files and copyright summaries.",
+  "url": "https://www.fossology.org/",
+  "codeRepository": "https://github.com/fossology/fossology",
+  "documentation": "https://github.com/fossology/fossology/wiki",
+  "keywords": ["licensing"],
+  "featureList": [
+    "Scans source code for licenses, copyright notices, and export-control statements",
+    "Provides a web interface and PostgreSQL-backed workflow for reviewing scan results",
+    "Generates SPDX documents and ReadMe copyright notice reports",
+    "Deduplicates files across scans so only changed files are re-analysed in new releases",
+    "Supports automated license and copyright scanning from the command line and CI/CD pipelines"
+  ],
+  "isAccessibleForFree": true,
+  "license": "https://spdx.org/licenses/GPL-2.0-only",
+  "applicationCategory": [
+    {
+      "@id": "rs:ResearchInfrastructureSoftware",
+      "@type": "@id"
+    },
+    {
+      "@id": "rs:PrototypeTool",
+      "@type": "@id"
+    }
+  ],
+  "hasQualityDimension": [
+    {
+      "@id": "dim:sustainability",
+      "@type": "@id"
+    },
+    {
+      "@id": "dim:open_source_software",
+      "@type": "@id"
+    },
+    {
+      "@id": "dim:fairness",
+      "@type": "@id"
+    }
+  ],
+  "measuresQualityIndicator": [
+    {
+      "@id": "https://w3id.org/everse/i/indicators/software_has_license",
+      "@type": "@id"
+    },
+    {
+      "@id": "https://w3id.org/everse/i/indicators/software_has_license_for_file_types",
+      "@type": "@id"
+    }
+  ],
+  "howToUse": ["command-line", "online-service", "CI/CD"]
+}

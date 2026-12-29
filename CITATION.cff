@@ -54,6 +54,10 @@ authors:
     family-names: Pollet
     email: vincent.pollet@lapp.in2p3.fr
     affiliation: 'LAPP, CNRS'
+  - given-names: Junhao
+    family-names: Chen
+    email: yisuanwang@gmail.com
+    affiliation: 'SIGS, Tsinghua University'
 repository-code: 'https://github.com/EVERSE-ResearchSoftware/TechRadar/'
 url: 'https://everse.software/TechRadar/'
 abstract: >-
